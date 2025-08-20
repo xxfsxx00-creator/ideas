@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas Portal - Submit New Idea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .lightbulb-icon {
+            width: 24px;
+            height: 24px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .idea-form {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 32px;
+        }
+
+        .form-section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            background: #f9fafb;
+            transition: border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: #2563eb;
+            background: #f0f9ff;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .upload-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #9ca3af;
+        }
+
+        .upload-text {
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .upload-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .upload-formats {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .priority-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .priority-option {
+            position: relative;
+        }
+
+        .priority-option input[type="radio"] {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .priority-option label {
+            display: block;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .priority-option input[type="radio"]:checked + label {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .character-count {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .priority-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 12px;
+            padding: 48px 32px;
+            max-width: 480px;
+            width: 90vw;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .success-description {
+            color: #64748b;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .notification-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .notification-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .notification-text {
+            font-size: 12px;
+            color: #1e40af;
+        }
+
+        .what-next {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .what-next h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .what-next ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .what-next li {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .what-next li:before {
+            content: "•";
+            color: #10b981;
+            font-size: 16px;
+            position: absolute;
+            left: 0;
+        }
+
+        .success-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reference-id {
+            font-size: 2px;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="lightbulb-icon">💡</div>
+            Ideas Portal
+        </div>
+        
+        <div class="navbar-actions">
+            <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+            
+            
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="form-header">
+            <h1 class="form-title" id="form-title">Submit Your Idea</h1>
+            <p class="form-subtitle">Share your creative thoughts and bring them to life</p>
+        </div>
+
+        <form class="idea-form" id="idea-form">
+            <div class="form-group full-width">
+                <label for="idea-title">Title of Your Idea <span class="required">*</span></label>
+                <input type="text" id="idea-title" name="title" placeholder="Enter a clear and concise title for your idea" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="idea-category">Category <span class="required">*</span></label>
+                <select id="idea-category" name="category" required onchange="updateSubCategories()">
+                    <option value="">Select a category</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Education">Education</option>
+                    <option value="Environment">Environment</option>
+                    <option value="Health">Health & Wellness</option>
+                    <option value="Social">Social Impact</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="idea-subcategory">Sub-Category <span class="required">*</span></label>
+                <select id="idea-subcategory" name="subcategory" required>
+                    <option value="">Please select a category first</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="idea-scenario">Scenario <span class="required">*</span></label>
+                <textarea id="idea-scenario" name="scenario" placeholder="Describe the specific situation or context where your idea would be applied" required rows="4"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="idea-description">Description <span class="required">*</span></label>
+                <textarea id="idea-description" name="description" placeholder="Provide a detailed description of your idea, including how it works, its benefits, and potential impact" required rows="6"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Attach Files (Optional)</label>
+                <div class="file-upload-area" id="file-upload-area" onclick="document.getElementById('idea-files').click()">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Drop files here or click to browse</div>
+                    <button type="button" class="upload-button" onclick="document.getElementById('idea-files').click()">Choose Files</button>
+                    <div class="upload-formats">Supported formats: PDF, DOC, DOCX, TXT, JPG, PNG, GIF (Max 10MB each)</div>
+                </div>
+                <input type="file" id="idea-files" name="files" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif" style="display: none;">
+                <div id="file-list" style="margin-top: 12px; font-size: 14px; color: #374151;"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn">Submit Your Idea</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            
+            <h2 class="success-title">Idea Submitted Successfully!</h2>
+            <p class="success-description">
+                Thank you for sharing your innovative idea with us. 
+                We've received your submission and will review it shortly.
+            </p>
+
+            <div class="notification-box">
+                <div class="notification-title">
+                    📧 Email Notification Sent
+                </div>
+                <div class="notification-text">
+                    A confirmation email has been sent to your registered email address with your submission details.
+                </div>
+            </div>
+
+            <div class="what-next">
+                <h4>What happens next?</h4>
+                <ul>
+                    <li>Our team will review your idea within 3-5 business days</li>
+                    <li>You'll receive an email update on the review status</li>
+                    <li>If approved, we'll contact you for further discussion</li>
+                </ul>
+            </div>
+            
+            <div class="success-actions">
+                <button class="btn btn-primary" onclick="backToDashboard()">🏠 Back to Dashboard</button>
+                <button class="btn btn-secondary" onclick="submitAnother()">➕ Submit Another Idea</button>
+            </div>
+
+            <div class="reference-id">
+                Reference ID: <span id="reference-id"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if we're editing an existing idea
+        const urlParams = new URLSearchParams(window.location.search);
+        const isEditing = urlParams.get('edit');
+        let editingIdea = null;
+
+        if (isEditing) {
+            editingIdea = JSON.parse(localStorage.getItem('editingIdea') || '{}');
+            if (editingIdea && editingIdea.id) {
+                populateForm(editingIdea);
+                document.getElementById('form-title').textContent = 'Edit Your Idea';
+                document.getElementById('submit-btn').textContent = 'Update Idea';
+            }
+        }
+
+        function populateForm(idea) {
+            document.getElementById('idea-title').value = idea.title || '';
+            document.getElementById('idea-category').value = idea.category || '';
+            updateSubCategories();
+            document.getElementById('idea-subcategory').value = idea.subcategory || '';
+            document.getElementById('idea-scenario').value = idea.scenario || '';
+            document.getElementById('idea-description').value = idea.description || '';
+        }
+
+        // File upload functionality
+        function setupFileUpload() {
+            const fileUploadArea = document.getElementById('file-upload-area');
+            const fileInput = document.getElementById('idea-files');
+            const fileList = document.getElementById('file-list');
+            
+            if (!fileUploadArea || !fileInput || !fileList) return;
+            
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            // Highlight drop area when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            // Handle dropped files
+            fileUploadArea.addEventListener('drop', handleDrop, false);
+            fileInput.addEventListener('change', handleFiles, false);
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            function highlight(e) {
+                fileUploadArea.classList.add('dragover');
+            }
+            
+            function unhighlight(e) {
+                fileUploadArea.classList.remove('dragover');
+            }
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                fileInput.files = files;
+                handleFiles();
+            }
+            
+            function handleFiles() {
+                const files = fileInput.files;
+                let fileNames = [];
+                for (let i = 0; i < files.length; i++) {
+                    fileNames.push(files[i].name);
+                }
+                
+                if (fileNames.length > 0) {
+                    fileList.innerHTML = '<strong>Selected files:</strong><br>' + fileNames.map(name => '• ' + name).join('<br>');
+                } else {
+                    fileList.innerHTML = '';
+                }
+            }
+        }
+
+        // Form submission
+        document.getElementById('idea-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const ideaData = {
+                id: editingIdea ? editingIdea.id : Date.now(),
+                title: formData.get('title'),
+                category: formData.get('category'),
+                subcategory: formData.get('subcategory'),
+                scenario: formData.get('scenario'),
+                description: formData.get('description'),
+
+                files: document.getElementById('idea-files').files.length > 0 ? Array.from(document.getElementById('idea-files').files).map(f => f.name) : [],
+                status: editingIdea ? editingIdea.status : 'Planning',
+                createdDate: editingIdea ? editingIdea.createdDate : new Date().toISOString().split('T')[0]
+            };
+
+            // Get existing ideas from localStorage
+            let ideas = JSON.parse(localStorage.getItem('ideas') || '[]');
+            
+            if (editingIdea) {
+                // Update existing idea
+                const index = ideas.findIndex(idea => idea.id === editingIdea.id);
+                if (index !== -1) {
+                    ideas[index] = ideaData;
+                }
+            } else {
+                // Add new idea
+                ideas.push(ideaData);
+            }
+            
+            // Save back to localStorage
+            localStorage.setItem('ideas', JSON.stringify(ideas));
+            
+            // Clear editing data
+            localStorage.removeItem('editingIdea');
+            
+            // Generate reference ID
+            const referenceId = `IDEA-${Date.now().toString().slice(-8)}`;
+            document.getElementById('reference-id').textContent = referenceId;
+            
+            // Show success modal
+            document.getElementById('success-modal').style.display = 'flex';
+        });
+
+        function backToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function submitAnother() {
+            document.getElementById('success-modal').style.display = 'none';
+            document.getElementById('idea-form').reset();
+            document.getElementById('file-list').innerHTML = '';
+            document.getElementById('form-title').textContent = 'Submit Your Idea';
+            document.getElementById('submit-btn').textContent = 'Submit Your Idea';
+        }
+
+        // Sub-categories mapping
+        const subCategories = {
+            'Technology': ['Web Development', 'Mobile Apps', 'AI/ML', 'Blockchain', 'IoT', 'Cybersecurity', 'Cloud Computing', 'Other'],
+            'Business': ['Strategy', 'Marketing', 'Sales', 'Operations', 'Finance', 'HR', 'Customer Service', 'Other'],
+            'Education': ['E-Learning', 'Curriculum', 'Teaching Methods', 'Student Engagement', 'Assessment', 'Educational Technology', 'Other'],
+            'Environment': ['Sustainability', 'Renewable Energy', 'Waste Management', 'Conservation', 'Green Technology', 'Climate Change', 'Other'],
+            'Health': ['Medical Technology', 'Wellness Programs', 'Healthcare Delivery', 'Mental Health', 'Fitness', 'Nutrition', 'Other'],
+            'Social': ['Community Development', 'Accessibility', 'Diversity & Inclusion', 'Volunteering', 'Social Justice', 'Other'],
+            'Entertainment': ['Games', 'Media', 'Events', 'Sports', 'Arts', 'Music', 'Other'],
+            'Other': ['General', 'Cross-Category', 'Miscellaneous']
+        };
+
+        function updateSubCategories() {
+            const categorySelect = document.getElementById('idea-category');
+            const subcategorySelect = document.getElementById('idea-subcategory');
+            const selectedCategory = categorySelect.value;
+            
+            // Clear existing options
+            subcategorySelect.innerHTML = '<option value="">Select a sub-category</option>';
+            
+            if (selectedCategory && subCategories[selectedCategory]) {
+                subCategories[selectedCategory].forEach(subcategory => {
+                    const option = document.createElement('option');
+                    option.value = subcategory;
+                    option.textContent = subcategory;
+                    subcategorySelect.appendChild(option);
+                });
+            }
+        }
+
+        // Initialize file upload on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setupFileUpload();
+        });
+    </script>
+
+   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // تهيئة EmailJS بالمفتاح الصحيح
+  emailjs.init("7OkPbfgjR3xZY3vJs");
+
+  function sendIdeaByEmail(ideaData, referenceId) {
+    const templateParams = {
+      user_name: "Portal User", // تقدر تغيرها لاحقاً باسم المستخدم
+      user_email: "user@example.com", // لو عندك تسجيل دخول خليه من بيانات المستخدم
+      idea_title: ideaData.title,
+      idea_category: ideaData.category,
+      idea_subcategory: ideaData.subcategory,
+      idea_scenario: ideaData.scenario,
+      idea_description: ideaData.description,
+      idea_files: ideaData.files.join(", "),
+      reference_id: referenceId
+    };
+
+    emailjs.send("service_dxj4lzh", "template_gxnx9jo", templateParams)
+      .then(function(response) {
+        console.log("✅ Email sent successfully!", response.status, response.text);
+        alert("Your idea has been sent successfully by email!");
+      }, function(error) {
+        console.error("❌ Failed to send email:", error);
+        alert("Failed to send email. Reason: " + JSON.stringify(error));
+      });
+  }
+</script>
+<script>
+  function testEmail() {
+    emailjs.send("service_dxj4lzh", "template_gxnx9jo", {
+      user_name: "Test User",
+      user_email: "test@example.com",
+      idea_title: "Test Idea",
+      idea_category: "Technology",
+      idea_subcategory: "Web Development",
+      idea_scenario: "Testing scenario",
+      idea_description: "Just a test description",
+      idea_files: "none",
+      reference_id: "IDEA-12345678"
+    }).then(function(response) {
+      console.log("✅ Email sent:", response);
+      alert("Test email sent!");
+    }, function(error) {
+      console.error("❌ Error:", error);
+      alert("Error: " + JSON.stringify(error));
+    });
+  }
+
+  // استدعاء تلقائي للتجربة
+  testEmail();
+</script>
+
+</body>
+</html>

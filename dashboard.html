@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas Portal - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .lightbulb-icon {
+            width: 24px;
+            height: 24px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .welcome-section {
+            margin-bottom: 32px;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .stat-icon {
+            width: 20px;
+            height: 20px;
+            color: #2563eb;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .stat-description {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .ideas-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .empty-state {
+            padding: 64px 24px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: #94a3b8;
+            font-size: 24px;
+        }
+
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .empty-description {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .empty-action {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .ideas-list {
+            padding: 0;
+        }
+
+        .idea-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .idea-item:last-child {
+            border-bottom: none;
+        }
+
+        .idea-content {
+            flex: 1;
+        }
+
+        .idea-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .idea-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .idea-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .idea-category {
+            background: #ede9fe;
+            color: #7c3aed;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .idea-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-edit {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-small:hover {
+            opacity: 0.8;
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            width: 400px;
+            max-width: 90vw;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .modal-content {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="lightbulb-icon">💡</div>
+            Ideas 
+        </div>
+        
+        <div class="navbar-actions">
+            <a href="submit-idea.html" class="submit-btn">
+                ➕ Submit New Idea
+            </a>
+            
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    John Doe
+                </div>
+                <button class="menu-btn" onclick="openEditProfile()">⚙️ Edit Profile</button>
+                <button class="menu-btn" onclick="logout()">⛌ Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="welcome-title">Welcome back, John!</h1>
+            <p class="welcome-subtitle">Here's an overview of your idea submissions</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Ideas Submitted</span>
+                    <span class="stat-icon">💡</span>
+                </div>
+                <div class="stat-value" id="total-ideas">0</div>
+                <div class="stat-description">Total ideas submitted</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">This Week</span>
+                    <span class="stat-icon">📅</span>
+                </div>
+                <div class="stat-value" id="weekly-ideas">0</div>
+                <div class="stat-description">Ideas submitted this week</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Categories</span>
+                    <span class="stat-icon">📁</span>
+                </div>
+                <div class="stat-value" id="categories-count">0</div>
+                <div class="stat-description">Different categories covered</div>
+            </div>
+        </div>
+
+        <!-- Ideas Section -->
+        <div class="ideas-section">
+            <div class="section-header">
+                <h2 class="section-title">Your Ideas</h2>
+                <p class="section-subtitle">Recent submissions and their status</p>
+            </div>
+            
+            <div id="ideas-container">
+                <div class="empty-state">
+                    <div class="empty-icon">💡</div>
+                    <div class="empty-title">No ideas submitted yet</div>
+                    <div class="empty-description">Submit Your First Idea</div>
+                    <a href="submit-idea.html" class="empty-action">Submit New Idea</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="edit-profile-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🔧 Edit Profile</h3>
+                <button class="close-btn" onclick="closeEditProfile()">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p style="color: #64748b; margin-bottom: 16px;">Update your personal information and password</p>
+                
+                <form id="profile-form">
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Full Name</label>
+                        <input type="text" id="profile-name" value="John Doe" style="width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Email Address</label>
+                        <input type="email" id="profile-email" value="john.doe@example.com" style="width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin: 20px 0; padding: 16px 0; border-top: 1px solid #e2e8f0;">
+                        <h4 style="font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 16px;">Change Password (Optional)</h4>
+                        
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Current Password</label>
+                            <input type="password" id="current-password" placeholder="Enter current password" style="width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">New Password</label>
+                            <input type="password" id="new-password" placeholder="Enter new password" style="width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Confirm New Password</label>
+                            <input type="password" id="confirm-password" placeholder="Confirm new password" style="width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                        <button type="button" onclick="closeEditProfile()" style="padding: 8px 16px; background: #f1f5f9; color: #64748b; border: none; border-radius: 6px; font-size: 14px; cursor: pointer;">Cancel</button>
+                        <button type="submit" style="padding: 8px 16px; background: #1f2937; color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let ideas = [];
+
+        function loadIdeas() {
+            const savedIdeas = localStorage.getItem('ideas');
+            if (savedIdeas) {
+                ideas = JSON.parse(savedIdeas);
+            }
+            
+            updateStats();
+            renderIdeas();
+        }
+
+        function updateStats() {
+            document.getElementById('total-ideas').textContent = ideas.length;
+            
+            // Calculate this week's ideas (simplified)
+            const thisWeek = ideas.filter(idea => {
+                const ideaDate = new Date(idea.createdDate);
+                const weekAgo = new Date();
+                weekAgo.setDate(weekAgo.getDate() - 7);
+                return ideaDate > weekAgo;
+            }).length;
+            document.getElementById('weekly-ideas').textContent = thisWeek;
+            
+            // Calculate unique categories
+            const categories = new Set(ideas.map(idea => idea.category));
+            document.getElementById('categories-count').textContent = categories.size;
+        }
+
+        function renderIdeas() {
+            const container = document.getElementById('ideas-container');
+            
+            if (ideas.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">💡</div>
+                        <div class="empty-title">No ideas submitted yet</div>
+                        <div class="empty-description">Submit Your First Idea</div>
+                        <a href="submit-idea.html" class="empty-action">Submit New Idea</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="ideas-list">
+                    ${ideas.map(idea => `
+                        <div class="idea-item">
+                            <div class="idea-content">
+                                <div class="idea-title">${idea.title}</div>
+                                <div class="idea-description">${idea.description}</div>
+                                <div class="idea-meta">
+                                    <span class="idea-category">${idea.category}</span>
+                                    <span>Status: ${idea.status}</span>
+                                    <span>${idea.createdDate}</span>
+                                </div>
+                            </div>
+                            <div class="idea-actions">
+                                <button class="btn-small btn-edit" onclick="editIdea(${idea.id})">Edit</button>
+                                <button class="btn-small btn-delete" onclick="deleteIdea(${idea.id})">Delete</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function editIdea(id) {
+            const idea = ideas.find(i => i.id === id);
+            if (idea) {
+                localStorage.setItem('editingIdea', JSON.stringify(idea));
+                window.location.href = 'submit-idea.html?edit=' + id;
+            }
+        }
+
+        function deleteIdea(id) {
+            if (confirm('Are you sure you want to delete this idea?')) {
+                ideas = ideas.filter(idea => idea.id !== id);
+                localStorage.setItem('ideas', JSON.stringify(ideas));
+                loadIdeas();
+            }
+        }
+
+        function openEditProfile() {
+            document.getElementById('edit-profile-modal').style.display = 'flex';
+        }
+
+        function closeEditProfile() {
+            document.getElementById('edit-profile-modal').style.display = 'none';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear user session data
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userProfile');
+                
+                // Redirect to login
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Handle profile form submission
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get all form values
+            const updatedName = document.getElementById('profile-name').value.trim();
+            const updatedEmail = document.getElementById('profile-email').value.trim();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validate required fields
+            if (!updatedName) {
+                alert('Please enter your full name.');
+                return;
+            }
+            
+            if (!updatedEmail || !isValidEmail(updatedEmail)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Validate password change if any password field is filled
+            if (currentPassword || newPassword || confirmPassword) {
+                if (!currentPassword) {
+                    alert('Please enter your current password to change it.');
+                    return;
+                }
+                
+                if (!newPassword) {
+                    alert('Please enter a new password.');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    alert('New password must be at least 6 characters long.');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    alert('New password and confirmation do not match.');
+                    return;
+                }
+            }
+            
+            // Update the display name in the navbar
+            const userNameElement = document.querySelector('.user-info');
+            const userAvatarElement = document.querySelector('.user-avatar');
+            
+            // Update the full name display
+            userNameElement.childNodes[2].textContent = updatedName;
+            
+            // Update the avatar initials
+            const initials = updatedName.split(' ')
+                .map(name => name.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join('');
+            userAvatarElement.textContent = initials;
+            
+            // Update the welcome title
+            const welcomeTitle = document.querySelector('.welcome-title');
+            const firstName = updatedName.split(' ')[0];
+            welcomeTitle.textContent = `Welcome back, ${firstName}!`;
+            
+            // Save all profile data to localStorage
+            const profileData = {
+                name: updatedName,
+                email: updatedEmail,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            // If password was changed, save a flag (in real app, this would be handled securely)
+            if (newPassword) {
+                profileData.passwordLastChanged = new Date().toISOString();
+            }
+            
+            localStorage.setItem('userProfile', JSON.stringify(profileData));
+            localStorage.setItem('userName', updatedName); // Keep for backward compatibility
+            localStorage.setItem('userEmail', updatedEmail);
+            
+            // Clear password fields for security
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            let successMessage = 'Profile updated successfully!';
+            if (newPassword) {
+                successMessage += ' Your password has been changed.';
+            }
+            
+            alert(successMessage);
+            closeEditProfile();
+        });
+        
+        // Email validation function
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Load saved user profile on page load
+        function loadUserProfile() {
+            // Try to load complete profile data first
+            const savedProfile = localStorage.getItem('userProfile');
+            let profileData = null;
+            
+            if (savedProfile) {
+                try {
+                    profileData = JSON.parse(savedProfile);
+                } catch (e) {
+                    console.log('Error parsing saved profile, using fallback');
+                }
+            }
+            
+            // Fallback to individual items if no complete profile
+            const savedName = profileData?.name || localStorage.getItem('userName');
+            const savedEmail = profileData?.email || localStorage.getItem('userEmail') || 'john.doe@example.com';
+            
+            if (savedName) {
+                // Update the display name in the navbar
+                const userNameElement = document.querySelector('.user-info');
+                const userAvatarElement = document.querySelector('.user-avatar');
+                
+                // Update the full name display
+                userNameElement.childNodes[2].textContent = savedName;
+                
+                // Update the avatar initials
+                const initials = savedName.split(' ')
+                    .map(name => name.charAt(0).toUpperCase())
+                    .slice(0, 2)
+                    .join('');
+                userAvatarElement.textContent = initials;
+                
+                // Update the welcome title
+                const welcomeTitle = document.querySelector('.welcome-title');
+                const firstName = savedName.split(' ')[0];
+                welcomeTitle.textContent = `Welcome back, ${firstName}!`;
+            }
+            
+            // Update the form fields with saved data
+            if (savedName) {
+                document.getElementById('profile-name').value = savedName;
+            }
+            if (savedEmail) {
+                document.getElementById('profile-email').value = savedEmail;
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadIdeas();
+            loadUserProfile();
+        });
+    </script>
+</body>
+</html>
